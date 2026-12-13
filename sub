@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happ Config</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0a0a;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 16px;
+      padding: 28px 24px;
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    p {
+      font-size: 14px;
+      color: #888;
+      margin: 0 0 24px;
+      line-height: 1.4;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      background: #fff;
+      color: #000;
+      cursor: pointer;
+      transition: opacity 0.2s, background 0.2s;
+    }
+    button:active { opacity: 0.8; }
+    button.copied {
+      background: #22c55e;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🇱🇹 Литва (Для нейросетей)</h1>
+    <p>Нажми кнопку ниже, затем открой <b>Happ</b> → нажми <b>«+»</b> → <b>«Вставить из буфера»</b></p>
+    <button id="copyBtn" onclick="copyConfig()">Скопировать конфиг</button>
+  </div>
+
+  <!-- Скрытое поле с очищенным JSON (без блока log) -->
+  <textarea id="rawJson" style="position:fixed;left:-9999px;">
+{
+  "dns": {
+    "queryStrategy": "UseIPv4",
+    "servers": [
+      {
+        "address": "https+local://1.1.1.1/dns-query",
+        "domains": ["domain:scroogethebest.com"],
+        "skipFallback": true
+      },
+      {
+        "address": "https+local://8.8.8.8/dns-query",
+        "domains": ["domain:scroogethebest.com"],
+        "skipFallback": true
+      },
+      "8.8.8.8",
+      "9.9.9.9"
+    ],
+    "tag": "dns-in"
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": { "auth": "noauth", "udp": true },
+      "sniffing": { "destOverride": ["http", "tls", "quic"], "enabled": true },
+      "tag": "socks"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "settings": { "allowTransparent": false, "auth": "noauth" },
+      "sniffing": { "destOverride": ["http", "tls", "quic"], "enabled": true },
+      "tag": "http"
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "88.216.127.233",
+            "port": 8445,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "",
+                "id": "9ad928b5-af39-41e7-8322-77a7b4d16766"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "realitySettings": {
+          "fingerprint": "edge",
+          "publicKey": "yr9YXZ0Ig8IHxAp7UIgOJD4TkUNPWxFNCoZfM7dJml8",
+          "serverName": "assets20.rknsupergood.com",
+          "shortId": "f9ba884211da73eb"
+        },
+        "security": "reality",
+        "sockopt": {
+          "customSockopt": [
+            { "level": "6", "network": "tcp", "opt": "6", "system": "linux", "type": "int", "value": "3" },
+            { "level": "6", "network": "tcp", "opt": "258", "system": "ios", "type": "int", "value": "3" },
+            { "level": "6", "network": "tcp", "opt": "128", "system": "ios", "type": "int", "value": "35" },
+            { "level": "6", "network": "tcp", "opt": "258", "system": "darwin", "type": "int", "value": "3" },
+            { "level": "6", "network": "tcp", "opt": "128", "system": "darwin", "type": "int", "value": "35" },
+            { "level": "6", "network": "tcp", "opt": "16", "system": "windows", "type": "int", "value": "3" },
+            { "level": "6", "network": "tcp", "opt": "5", "system": "windows", "type": "int", "value": "35" }
+          ],
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 35000
+        },
+        "xhttpSettings": {
+          "extra": {
+            "xmux": {
+              "hKeepAlivePeriod": 30,
+              "hMaxRequestTimes": "600-900",
+              "hMaxReusableSecs": "1800-3000",
+              "maxConcurrency": "16-32"
+            }
+          },
+          "host": "",
+          "mode": "packet-up",
+          "path": "/413b81112c5f"
+        }
+      },
+      "tag": "proxy"
+    },
+    { "protocol": "freedom", "tag": "direct" },
+    { "protocol": "blackhole", "tag": "block" }
+  ],
+  "remarks": "🇱🇹 Литва (Для нейросетей)",
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      { "domain": ["domain:scrooge-proxy.com"], "outboundTag": "direct", "type": "field" },
+      {
+        "domain": [
+          "domain:1l-hit.mail.ru", "domain:1l-view.mail.ru", "domain:24smi.net", "domain:33across.com",
+          "domain:ad.mail.ru", "domain:ad2.rambler.ru", "domain:ad3.rambler.ru", "domain:ad4.mail.ru",
+          "domain:adblogger.vk.ru", "domain:adcash.com", "domain:adcolony.com", "domain:adform.net",
+          "domain:adfstat.yandex.ru", "domain:adhigh.net", "domain:adlabs.ru", "domain:admixer.net",
+          "domain:adnxs.com", "domain:adriver.ru", "domain:ads-integration.rustore.ru", "domain:ads-twitter.com",
+          "domain:ads.adfox.ru", "domain:ads.linkedin.com", "domain:ads.pinterest.com", "domain:ads.rustore.ru",
+          "domain:ads.sber.ru", "domain:ads.tiktok.com", "domain:ads.twitter.com", "domain:adsafeprotected.com",
+          "domain:adsdk.yandex.ru", "domain:adservice.google.com", "domain:adsniper.ru", "domain:adsterra.com",
+          "domain:adv.rustore.ru", "domain:advertising.com", "domain:adwile.com", "domain:adx1.com",
+          "domain:alt-ad.mail.ru", "domain:alt-r.my.com", "domain:amazon-adsystem.com", "domain:amc.yandex.ru",
+          "domain:an.mail.ru", "domain:an.yandex.ru", "domain:analytics.tiktok.com", "domain:applovin.com",
+          "domain:awaps.yandex.net", "domain:awaps.yandex.ru", "domain:awsync.yandex.ru",
+          "domain:banners-slb.mobile.yandex.net", "domain:banners.mobile.yandex.net", "domain:betweendigital.com",
+          "domain:bidswitch.net", "domain:bidvol.com", "domain:bs.mail.ru", "domain:bs.yandex.ru",
+          "domain:buzzoola.com", "domain:casalemedia.com", "domain:chartboost.com", "domain:clickadu.com",
+          "domain:cnt.rambler.ru", "domain:counter.rambler.ru", "domain:criteo.com", "domain:criteo.net",
+          "domain:directadvert.ru", "domain:doubleclick.net", "domain:doubleverify.com",
+          "domain:easy-monetization.s3.yandex.net", "domain:exad.smi2.ru", "domain:exoclick.com",
+          "domain:getintent.com", "domain:gnezdo.ru", "domain:google-analytics.com", "domain:googleadservices.com",
+          "domain:googlesyndication.com", "domain:googletagservices.com", "domain:hilltopads.net", "domain:hybrid.ai",
+          "domain:informer.yandex.ru", "domain:infox.sg", "domain:inmobi.com", "domain:js.smi2.ru",
+          "domain:juicyads.com", "domain:kadam.net", "domain:kiks.yandex.ru", "domain:kraken.rambler.ru",
+          "domain:lentainform.com", "domain:luxup.ru", "domain:mail.radar.imgsmail.ru", "domain:marketgid.com",
+          "domain:mc.yandex.com", "domain:mc.yandex.ru", "domain:media-advcycle.imgsmail.ru",
+          "domain:media-stat.mail.ru", "domain:media.net", "domain:mediator.imgsmail.ru", "domain:mgid.com",
+          "domain:moatads.com", "domain:mopub.com", "domain:mradx.net", "domain:ms.vk.ru",
+          "domain:nativeroll.tv", "domain:offerwall.yandex.net", "domain:openx.net", "domain:otm-r.com",
+          "domain:outbrain.com", "domain:partner.mediametrics.ru", "domain:popads.net", "domain:propellerads.com",
+          "domain:pubmatic.com", "domain:quantserve.com", "domain:r.mail.ru", "domain:r.my.com",
+          "domain:r0.mail.ru", "domain:r1.mail.ru", "domain:rcmjs.rambler.ru", "domain:rcounter.rambler.ru",
+          "domain:redsquare.rambler.ru", "domain:reklama.mail.ru", "domain:relap.io", "domain:relap.mail.ru",
+          "domain:rs.mail.ru", "domain:rtb.mts.ru", "domain:rubiconproject.com", "domain:sape.ru",
+          "domain:sbermarketing.ru", "domain:scnt.rambler.ru", "domain:scorecardresearch.com",
+          "domain:scounter.rambler.ru", "domain:serving-sys.com", "domain:sharethrough.com", "domain:smaato.net",
+          "domain:ssp.rutube.ru", "domain:stat.novostimira.com", "domain:stat.radar.imgsmail.ru",
+          "domain:stats.vk-portal.net", "domain:supersonicads.com", "domain:taboola.com", "domain:target.smi2.net",
+          "domain:target.smi2.ru", "domain:target.vk.ru", "domain:teads.tv", "domain:tns-counter.ru",
+          "domain:top-fwz1.mail.ru", "domain:top-staging.mail.ru", "domain:top.mail.ru",
+          "domain:top100-images.rambler.ru", "domain:top100.rambler.ru", "domain:top5.mail.ru",
+          "domain:tracker-api.my.com", "domain:trafficjunky.net", "domain:unityads.unity3d.com",
+          "domain:vk-analytics.ru", "domain:vungle.com", "domain:xray.mail.ru", "domain:yabs.yandex.ru",
+          "domain:yandexadexchange.net", "domain:yieldmo.com", "domain:zedo.com", "domain:zlolhl.mediametrics.ru"
+        ],
+        "outboundTag": "block",
+        "type": "field"
+      },
+      { "outboundTag": "direct", "protocol": ["bittorrent"], "type": "field" },
+      { "domain": ["domain:vivox.com"], "outboundTag": "direct", "type": "field" },
+      { "ip": ["85.236.96.0/21", "85.236.104.0/23", "89.223.125.21/32"], "outboundTag": "direct", "type": "field" },
+      {
+        "domain": [
+          "domain:mtalk.google.com", "domain:push.apple.com", "domain:api.push.apple.com",
+          "domain:push-apple.com.akadns.net", "domain:courier.push.apple.com", "domain:mangabuff.ru",
+          "domain:yandex.com", "domain:yandex.net", "domain:mail.ru", "domain:vk.com",
+          "domain:vkusvill.ru", "domain:ozon.ru", "domain:wildberries.ru", "domain:sberbank.ru",
+          "domain:tinkoff.ru", "domain:gosuslugi.ru", "domain:nalog.gov.ru", "domain:mos.ru",
+          "domain:2gis.com", "domain:2gis.ru", "domain:alfabank.ru", "domain:alfabank.st",
+          "domain:alfadirect.ru", "domain:alfaonline.org", "domain:facct.ru", "domain:servicecdn.ru",
+          "domain:raiffeisen.ru", "domain:rosbank.ru", "domain:pochtabank.ru", "domain:tbank.ru",
+          "domain:nspk.ru", "domain:max.ru", "domain:oneme.ru", "domain:okcdn.ru",
+          "domain:mycdn.me", "domain:apptracer.ru", "domain:cardlink.link", "domain:payzonaecom.com",
+          "domain:platega.io", "domain:payplatega.com", "domain:permkrai.ru", "domain:dewu.com",
+          "domain:poizon.com", "domain:shizhuang-inc.com", "domain:shizhuang-inc.net"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      { "ip": ["17.0.0.0/8"], "outboundTag": "direct", "type": "field" },
+      {
+        "domain": [
+          "domain:2ip.ru", "domain:2ip.io", "domain:habr.com", "domain:4pda.to", "domain:4pda.ru",
+          "domain:kemono.su", "domain:jut.su", "domain:kara.su", "domain:theins.ru", "domain:tvrain.ru",
+          "domain:echo.msk.ru", "domain:the-village.ru", "domain:snob.ru", "domain:novayagazeta.ru",
+          "domain:moscowtimes.ru", "geosite:telegram", "domain:xboxlive.com", "domain:xbox.com",
+          "domain:live.com", "domain:login.live.com", "domain:microsoft.com", "domain:microsoftonline.com",
+          "domain:azure.com", "domain:azureedge.net", "domain:azurewebsites.net", "domain:cloudapp.azure.com",
+          "domain:cloudapp.net", "domain:msftcdn.net", "domain:msftconnecttest.com", "domain:msecnd.net",
+          "domain:akamaized.net", "domain:akamaihd.net", "domain:akamai.net", "domain:akamaitechnologies.com",
+          "domain:edgesuite.net", "domain:edgekey.net", "domain:akadns.net", "domain:flightsimulator.com"
+        ],
+        "outboundTag": "proxy",
+        "type": "field"
+      },
+      { "domain": ["geosite:private", "geosite:category-ru"], "outboundTag": "direct", "type": "field" },
+      { "ip": ["geoip:ru", "geoip:private"], "outboundTag": "direct", "type": "field" },
+      { "network": "tcp,udp", "outboundTag": "proxy", "type": "field" }
+    ]
+  }
+}
+  </textarea>
+
+  <script>
+    async function copyConfig() {
+      const text = document.getElementById('rawJson').value.trim();
+      const btn = document.getElementById('copyBtn');
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const el = document.getElementById('rawJson');
+        el.select();
+        document.execCommand('copy');
+      }
+
+      btn.textContent = '✓ Скопировано';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Скопировать конфиг';
+        btn.classList.remove('copied');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
